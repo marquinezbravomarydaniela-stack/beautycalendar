@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beauty Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ===== PANTALLA 1: LOGIN ===== -->
+  <div id="pantalla-login" class="pantalla activa">
+    <div class="phone-wrap">
+      <div class="login-blob"></div>
+      <div class="login-top">
+        <h1 class="login-title">BEAUTY<br>CALENDAR</h1>
+      </div>
+      <div class="login-form-area">
+        <div class="campo-login">
+          <input type="email" id="loginCorreo" placeholder="Correo" autocomplete="email"/>
+        </div>
+        <div class="campo-login">
+          <input type="password" id="loginPass" placeholder="Contraseña"/>
+        </div>
+        <div id="loginError" class="msg-error oculto"></div>
+        <button class="btn-login" onclick="iniciarSesion()">Iniciar Sesión</button>
+        <button class="btn-registrar" onclick="irRegistro()">Registrarse</button>
+        <p class="link-olvide">¿Olvidé mi contraseña?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 1B: REGISTRO ===== -->
+  <div id="pantalla-registro" class="pantalla">
+    <div class="phone-wrap">
+      <div class="login-blob"></div>
+      <div class="login-top">
+        <h1 class="login-title">BEAUTY<br>CALENDAR</h1>
+      </div>
+      <div class="login-form-area">
+        <p class="reg-subtitle">Crear cuenta</p>
+        <div class="campo-login">
+          <input type="text" id="regNombre" placeholder="Nombre completo"/>
+        </div>
+        <div class="campo-login">
+          <input type="email" id="regCorreo" placeholder="Correo"/>
+        </div>
+        <div class="campo-login">
+          <input type="password" id="regPass" placeholder="Contraseña"/>
+        </div>
+        <div id="regError" class="msg-error oculto"></div>
+        <div id="regExito" class="msg-exito oculto"></div>
+        <button class="btn-login" onclick="registrarse()">Crear cuenta</button>
+        <button class="btn-registrar" onclick="irLogin()">← Volver al login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 2: MENÚ ===== -->
+  <div id="pantalla-menu" class="pantalla">
+    <div class="phone-wrap menu-wrap">
+      <div class="bc-logo">BC</div>
+      <p class="bc-bienvenida">¡Bienvenida, <span id="nombreBienvenida">usuaria</span>!</p>
+      <nav class="menu-nav">
+        <button class="btn-menu" onclick="irAgendar()">Agendar Citas</button>
+        <button class="btn-menu" onclick="irVerCitas()">Ver Citas</button>
+        <button class="btn-menu" onclick="irPerfil()">Perfil</button>
+        <button class="btn-menu btn-cerrar" onclick="cerrarSesion()">Cerrar Sesión</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 3: AGENDAR ===== -->
+  <div id="pantalla-agendar" class="pantalla">
+    <div class="phone-wrap inner-wrap">
+      <div class="inner-header">
+        <button class="btn-back" onclick="irMenu()">←</button>
+        <div class="bc-logo small">BC</div>
+        <div style="width:36px"></div>
+      </div>
+      <h2 class="inner-title">Agendar citas</h2>
+      <div class="form-inner">
+        <div class="campo-inner">
+          <label>Seleccionar Servicio</label>
+          <select id="citaServicio">
+            <option value="">— Elige un servicio —</option>
+            <option value="Cabello">💇 Cabello</option>
+            <option value="Facial">🧖 Facial</option>
+            <option value="Maquillaje">💄 Maquillaje</option>
+            <option value="Manicure">💅 Manicure</option>
+            <option value="Pedicure">💅 Pedicure</option>
+            <option value="Depilación">✨ Depilación</option>
+          </select>
+        </div>
+        <div class="campo-inner">
+          <label>Seleccionar Fecha</label>
+          <input type="date" id="citaFecha"/>
+        </div>
+        <div class="campo-inner">
+          <label>Seleccionar Hora</label>
+          <input type="time" id="citaHora"/>
+        </div>
+        <div id="agendarError" class="msg-error oculto"></div>
+        <div id="agendarExito" class="msg-exito oculto"></div>
+        <button class="btn-guardar" onclick="guardarCita()">Guardar Citas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 4: VER CITAS ===== -->
+  <div id="pantalla-citas" class="pantalla">
+    <div class="phone-wrap inner-wrap">
+      <div class="inner-header">
+        <button class="btn-back" onclick="irMenu()">←</button>
+        <div class="bc-logo small">BC</div>
+        <div style="width:36px"></div>
+      </div>
+      <h2 class="inner-title">Ver Citas</h2>
+      <div id="listaCitas" class="lista-citas"></div>
+
+      <!-- Modal confirmación -->
+      <div id="modalEliminar" class="modal-overlay oculto">
+        <div class="modal-box">
+          <p>¿Deseas cancelar esta cita?</p>
+          <div class="modal-btns">
+            <button onclick="confirmarEliminar()" class="btn-confirmar">Sí, cancelar</button>
+            <button onclick="cerrarModal()" class="btn-no">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 5: PERFIL ===== -->
+  <div id="pantalla-perfil" class="pantalla">
+    <div class="phone-wrap inner-wrap">
+      <div class="inner-header">
+        <button class="btn-back" onclick="irMenu()">←</button>
+        <div class="bc-logo small">BC</div>
+        <div style="width:36px"></div>
+      </div>
+      <h2 class="inner-title">Perfil</h2>
+      <div class="perfil-avatar">
+        <div class="avatar-circulo"><span id="avatarLetra">U</span></div>
+      </div>
+      <div class="perfil-datos">
+        <div class="perfil-fila">
+          <span class="perfil-label">Nombre</span>
+          <span class="perfil-valor" id="perfilNombre">—</span>
+        </div>
+        <div class="perfil-fila">
+          <span class="perfil-label">Correo</span>
+          <span class="perfil-valor" id="perfilCorreo">—</span>
+        </div>
+        <div class="perfil-fila">
+          <span class="perfil-label">Citas agendadas</span>
+          <span class="perfil-valor" id="perfilCitas">0</span>
+        </div>
+      </div>
+      <button class="btn-guardar" style="margin-top:28px" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

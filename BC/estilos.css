@@ -1,0 +1,621 @@
+/* ================================
+   BEAUTY CALENDAR — estilos.css
+   Diseño fiel al mockup original
+   ================================ */
+
+:root {
+  --rosa-fondo:   #fce4ec;
+  --rosa-blob:    #f48fb1;
+  --rosa-btn:     #c2185b;
+  --rosa-suave:   #f8bbd0;
+  --rosa-claro:   #fdf0f4;
+  --menu-btn:     #ce93d8;
+  --menu-btn-hov: #ba68c8;
+  --cerrar:       #ab47bc;
+  --guardar:      #880e4f;
+  --texto-osc:    #4a1942;
+  --texto-med:    #7b3f6e;
+  --texto-cl:     #b07ea8;
+  --blanco:       #ffffff;
+  --sombra:       0 8px 32px rgba(194, 24, 91, 0.13);
+  --radio-campo:  30px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--rosa-fondo);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ==============================
+   SISTEMA DE PANTALLAS
+   ============================== */
+.pantalla {
+  display: none;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  animation: aparecer 0.35s ease both;
+}
+
+.pantalla.activa {
+  display: block;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==============================
+   PHONE WRAP (Marco visual)
+   ============================== */
+.phone-wrap {
+  background: var(--rosa-fondo);
+  border-radius: 48px;
+  min-height: 720px;
+  padding: 48px 32px 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 10px #e0a0b8,
+    0 24px 64px rgba(194,24,91,0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================
+   PANTALLA LOGIN
+   ============================== */
+.login-blob {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, var(--rosa-blob) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.login-top {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 40px;
+}
+
+.login-title {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--texto-osc);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.login-form-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.reg-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--texto-med);
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.campo-login input {
+  width: 100%;
+  padding: 13px 22px;
+  border: none;
+  border-radius: var(--radio-campo);
+  background: var(--blanco);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--texto-osc);
+  outline: none;
+  box-shadow: 0 2px 10px rgba(194,24,91,0.08);
+  transition: box-shadow 0.2s;
+}
+
+.campo-login input:focus {
+  box-shadow: 0 0 0 2px var(--rosa-suave), 0 2px 10px rgba(194,24,91,0.12);
+}
+
+.campo-login input::placeholder {
+  color: #c9a0bc;
+  font-size: 0.88rem;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: var(--rosa-btn);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--radio-campo);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 18px rgba(194,24,91,0.25);
+  margin-top: 4px;
+}
+
+.btn-login:hover { background: #ad1457; transform: translateY(-1px); }
+.btn-login:active { transform: translateY(0); }
+
+.btn-registrar {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  color: var(--texto-med);
+  border: 1.5px solid var(--rosa-suave);
+  border-radius: var(--radio-campo);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-registrar:hover {
+  background: rgba(255,255,255,0.5);
+  border-color: var(--rosa-btn);
+}
+
+.link-olvide {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--texto-cl);
+  margin-top: 4px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ==============================
+   PANTALLA MENÚ
+   ============================== */
+.menu-wrap {
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.bc-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4.5rem;
+  font-weight: 300;
+  color: var(--guardar);
+  line-height: 1;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.bc-logo.small {
+  font-size: 2rem;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.bc-bienvenida {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.15rem;
+  color: var(--texto-med);
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.btn-menu {
+  width: 100%;
+  padding: 15px;
+  background: var(--menu-btn);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--radio-campo);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 14px rgba(186,104,200,0.3);
+}
+
+.btn-menu:hover { background: var(--menu-btn-hov); transform: translateY(-1px); }
+.btn-menu:active { transform: translateY(0); }
+
+.btn-cerrar {
+  background: var(--cerrar);
+  box-shadow: 0 4px 14px rgba(171,71,188,0.3);
+}
+.btn-cerrar:hover { background: #9c27b0; }
+
+/* ==============================
+   INNER SCREENS (Agendar, Citas, Perfil)
+   ============================== */
+.inner-wrap {
+  gap: 0;
+}
+
+.inner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.btn-back {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rosa-suave);
+  background: var(--blanco);
+  color: var(--texto-med);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.btn-back:hover { background: var(--rosa-suave); }
+
+.inner-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--texto-osc);
+  text-align: center;
+  margin: 10px 0 20px;
+  letter-spacing: 0.5px;
+}
+
+/* ==============================
+   FORMULARIO AGENDAR
+   ============================== */
+.form-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campo-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.campo-inner label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--texto-med);
+  letter-spacing: 0.3px;
+  padding-left: 4px;
+}
+
+.campo-inner input,
+.campo-inner select {
+  width: 100%;
+  padding: 12px 18px;
+  background: var(--blanco);
+  border: none;
+  border-radius: var(--radio-campo);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--texto-osc);
+  outline: none;
+  box-shadow: 0 2px 10px rgba(194,24,91,0.07);
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.campo-inner input:focus,
+.campo-inner select:focus {
+  box-shadow: 0 0 0 2px var(--rosa-suave);
+}
+
+.btn-guardar {
+  width: 100%;
+  padding: 14px;
+  background: var(--guardar);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--radio-campo);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 4px 18px rgba(136,14,79,0.25);
+  margin-top: 6px;
+}
+
+.btn-guardar:hover { background: #6a0036; transform: translateY(-1px); }
+.btn-guardar:active { transform: translateY(0); }
+
+/* ==============================
+   VER CITAS
+   ============================== */
+.lista-citas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.citas-vacio {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--texto-cl);
+  font-size: 0.9rem;
+}
+
+.cita-card {
+  background: var(--blanco);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(194,24,91,0.09);
+  animation: entrar 0.3s ease both;
+  position: relative;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.cita-icono {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rosa-fondo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.cita-info {
+  flex: 1;
+}
+
+.cita-servicio-nombre {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--texto-osc);
+}
+
+.cita-detalle-texto {
+  font-size: 0.75rem;
+  color: var(--texto-cl);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.cita-acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-modificar {
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid var(--rosa-suave);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  color: var(--texto-med);
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.btn-modificar:hover { background: var(--rosa-suave); }
+
+.btn-cancelar-cita {
+  padding: 5px 12px;
+  background: var(--rosa-suave);
+  border: none;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  color: var(--rosa-btn);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.btn-cancelar-cita:hover { background: #f48fb1; color: white; }
+
+/* ==============================
+   MODAL
+   ============================== */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(74,25,66,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 48px;
+  z-index: 50;
+  backdrop-filter: blur(2px);
+}
+
+.modal-box {
+  background: var(--blanco);
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin: 24px;
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(136,14,79,0.2);
+}
+
+.modal-box p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--texto-osc);
+  margin-bottom: 20px;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-confirmar {
+  flex: 1;
+  padding: 11px;
+  background: var(--guardar);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-confirmar:hover { background: #6a0036; }
+
+.btn-no {
+  flex: 1;
+  padding: 11px;
+  background: transparent;
+  color: var(--texto-med);
+  border: 1.5px solid var(--rosa-suave);
+  border-radius: 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-no:hover { background: var(--rosa-fondo); }
+
+/* ==============================
+   PERFIL
+   ============================== */
+.perfil-avatar {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 24px;
+}
+
+.avatar-circulo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rosa-blob), var(--cerrar));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(194,24,91,0.25);
+}
+
+.avatar-circulo span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: white;
+  text-transform: uppercase;
+}
+
+.perfil-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--blanco);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(194,24,91,0.08);
+}
+
+.perfil-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--rosa-fondo);
+}
+.perfil-fila:last-child { border-bottom: none; }
+
+.perfil-label {
+  font-size: 0.78rem;
+  color: var(--texto-cl);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.perfil-valor {
+  font-size: 0.9rem;
+  color: var(--texto-osc);
+  font-weight: 400;
+  max-width: 55%;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* ==============================
+   MENSAJES
+   ============================== */
+.msg-error {
+  background: #fce4ec;
+  color: #c62828;
+  border-left: 3px solid #e57373;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.msg-exito {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-left: 3px solid #81c784;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.oculto { display: none !important; }
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 420px) {
+  .phone-wrap {
+    border-radius: 36px;
+    padding: 38px 22px 32px;
+    box-shadow: 0 0 0 6px #e0a0b8, 0 16px 48px rgba(194,24,91,0.15);
+  }
+  .bc-logo { font-size: 3.5rem; }
+}
